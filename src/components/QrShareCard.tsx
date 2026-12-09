@@ -34,15 +34,22 @@ export const QrShareCard: React.FC<QrShareCardProps> = ({
 
   useEffect(() => {
     let active = true;
-    QRCode.toDataURL(effectiveUrl || defaultBaseUrl, {
-      width: 320,
-      margin: 2,
-      color: {
-        dark: '#0F172A',
-        light: '#FFFFFF',
-      },
-      errorCorrectionLevel: 'M',
-    })
+    const qrApi =
+      (QRCode as unknown as { default?: typeof QRCode }).default ?? QRCode;
+    if (typeof qrApi?.toDataURL !== 'function') {
+      setQrDataUrl('');
+      return;
+    }
+    qrApi
+      .toDataURL(effectiveUrl || defaultBaseUrl, {
+        width: 320,
+        margin: 2,
+        color: {
+          dark: '#0F172A',
+          light: '#FFFFFF',
+        },
+        errorCorrectionLevel: 'M',
+      })
       .then((url) => {
         if (active) setQrDataUrl(url);
       })

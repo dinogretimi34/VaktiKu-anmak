@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BookOpen, GraduationCap, Lock, QrCode, User, UserPlus } from 'lucide-react';
+import heroMosqueImg from '../assets/images/namaz_hero_mosque_1796822438276.jpg';
 import { getTodaysWisdom } from '../data/namazCurriculum';
 import { DailyWisdom, UserAccount } from '../types';
 
@@ -97,7 +98,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
           <div className="lg:col-span-7 bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col justify-between">
             <div className="relative h-56 sm:h-72 w-full bg-teal-950 overflow-hidden">
               <img
-                src="/src/assets/images/namaz_hero_mosque_1796822438276.jpg"
+                src={heroMosqueImg}
                 alt="5. Sınıf Namaz Atölyesi cami avlusu illüstrasyonu"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"

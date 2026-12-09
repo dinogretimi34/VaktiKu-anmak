@@ -126,7 +126,7 @@ export function buildStandaloneIndexHtml(payload: ExportPayload): string {
 <body>
   <header class="topbar">
     <div class="brand">5. Sınıf Namaz Atölyesi</div>
-    <div id="userBar" class="hidden" style="display:flex;align-items:center;gap:10px;">
+    <div id="userBar" class="hidden" style="align-items:center;gap:10px;">
       <span id="userLabel" class="muted"></span>
       <button class="btn" onclick="logout()">Çıkış Yap</button>
     </div>
@@ -208,7 +208,9 @@ export function buildStandaloneIndexHtml(payload: ExportPayload): string {
       activeTab = acc.role === 'teacher' ? 'overview' : 'daily';
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('appView').classList.remove('hidden');
-      document.getElementById('userBar').classList.remove('hidden');
+      const bar = document.getElementById('userBar');
+      bar.classList.remove('hidden');
+      bar.style.display = 'flex';
       document.getElementById('userLabel').textContent = acc.fullName + (acc.role === 'teacher' ? ' · Öğretmen' : ' · Öğrenci');
       renderSidebar();
       renderContent();
@@ -217,7 +219,9 @@ export function buildStandaloneIndexHtml(payload: ExportPayload): string {
     function logout() {
       currentUser = null;
       document.getElementById('appView').classList.add('hidden');
-      document.getElementById('userBar').classList.add('hidden');
+      const bar = document.getElementById('userBar');
+      bar.classList.add('hidden');
+      bar.style.display = 'none';
       document.getElementById('loginView').classList.remove('hidden');
     }
 

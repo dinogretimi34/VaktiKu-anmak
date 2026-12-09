@@ -9,6 +9,7 @@ import {
   Gamepad2,
   RotateCcw,
 } from 'lucide-react';
+import dailyAyetImg from '../assets/images/daily_ayet_illumination_1796822438121.jpg';
 import { getTodaysWisdom, TOPIC_SECTIONS } from '../data/namazCurriculum';
 import { DailyWisdom, StudentProgress, StudentTab } from '../types';
 
@@ -94,7 +95,7 @@ export const DailyWisdomView: React.FC<DailyWisdomViewProps> = ({
       <div className="relative overflow-hidden rounded-2xl border border-stone-200 bg-white">
         <div className="relative h-36 sm:h-44 w-full overflow-hidden bg-gradient-to-r from-teal-900 via-teal-800 to-amber-800">
           <img
-            src="/src/assets/images/daily_ayet_illumination_1796822438121.jpg"
+            src={dailyAyetImg}
             alt="Geleneksel tezhip süslemeli günlük ayet ve hadis çerçevesi"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center opacity-95"
