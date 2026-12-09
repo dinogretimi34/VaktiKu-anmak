@@ -1,0 +1,6 @@
+{
+  "name": "5. Sınıf Namaz Atölyesi",
+  "description": "5. sınıf Din Kültürü ve Ahlak Bilgisi Namaz ünitesi için yazılı hazırlık, ön test, son test, konu tekrarları, eğitici oyunlar, günlük ayet-hadis ve öğretmen-öğrenci panelli eğitim platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
